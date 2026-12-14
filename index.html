@@ -50,6 +50,8 @@ td{padding:10px 6px;border-bottom:1px solid var(--line);vertical-align:top}
 .chips button{border:1px solid var(--line);background:var(--card);padding:7px 13px;border-radius:999px;cursor:pointer;font-weight:600}
 .chips button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
 .foot{text-align:center;color:var(--mute);font-size:13px;padding:10px 16px 30px}
+.row{display:grid;grid-template-columns:1fr auto;gap:4px 12px;align-items:center;padding:12px 14px;border:1px solid var(--line);border-left:7px solid var(--mute);background:var(--card);border-radius:12px;cursor:pointer;text-align:left;width:100%}
+.row .n{font-weight:700}.row .b{font-family:var(--disp);font-size:22px;font-weight:700}
 [hidden]{display:none!important}
 </style>
 </head>
@@ -64,7 +66,7 @@ td{padding:10px 6px;border-bottom:1px solid var(--line);vertical-align:top}
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
 import {getAuth,onAuthStateChanged,signInWithEmailAndPassword,sendPasswordResetEmail,signOut,setPersistence,browserSessionPersistence} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
-import {getFirestore,doc,getDoc} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
+import {getFirestore,doc,getDoc,getDocs,collection,writeBatch} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
 
 const app=initializeApp({apiKey:"AIzaSyDi3l55_n9rt9zQTvPPwTIBunCYFUCG4Uk",authDomain:"proluna-owner-portal.firebaseapp.com",projectId:"proluna-owner-portal",storageBucket:"proluna-owner-portal.firebasestorage.app",messagingSenderId:"703151543130",appId:"1:703151543130:web:2d5a2f9ab541bb21401963"});
 const auth=getAuth(app),db=getFirestore(app);
@@ -108,7 +110,8 @@ const T={
  tfee:{en:"Fees",pt:"Honorários",nl:"Fees"},
  q:{en:"Questions about your account? Contact Reinier: Reinierproluna@gmail.com or +351 962 566 421.",pt:"Dúvidas sobre a conta? Contacte Reinier: Reinierproluna@gmail.com ou +351 962 566 421.",nl:"Vragen over je rekening? Neem contact op met Reinier: Reinierproluna@gmail.com of +351 962 566 421."}
 };
-const S={lang:(()=>{try{return localStorage.getItem("pl_lang")||""}catch(_){return ""}})()||(/^pt/i.test(navigator.language)?"pt":/^nl/i.test(navigator.language)?"nl":"en"),user:null,data:null,state:"login",msg:"",filter:"all"};
+const ADMIN="reinierproluna@gmail.com";
+const S={list:[],preview:false,amsg:"",lang:(()=>{try{return localStorage.getItem("pl_lang")||""}catch(_){return ""}})()||(/^pt/i.test(navigator.language)?"pt":/^nl/i.test(navigator.language)?"nl":"en"),user:null,data:null,state:"login",msg:"",filter:"all"};
 const t=k=>(T[k]&&(T[k][S.lang]||T[k].en))||k;
 const loc=()=>S.lang==="pt"?"pt-PT":S.lang==="nl"?"nl-NL":"en-GB";
 const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -155,29 +158,55 @@ function stView(){
  </div>
  <div class="card sub">${t("q")}</div>`;
 }
+async function loadList(){try{const s=await getDocs(collection(db,"portal"));S.list=s.docs.map(d=>d.data()).sort((a,b)=>String(a.name||"").localeCompare(String(b.name||"")))}catch(_){S.list=[]}render()}
+function adminView(){
+ const L=S.list,red=L.filter(d=>(+d.bal||0)<0).length,amb=L.filter(d=>(+d.bal||0)>=0&&(+d.bal||0)<(+d.min||0)).length,grn=L.length-red-amb;
+ const last=L.map(d=>d.updated||"").sort().pop();
+ const rows=L.map((d,i)=>{const b=+d.bal||0,min=+d.min||0,col=b<0?"var(--bad)":b<min?"var(--warn)":"var(--good)";
+  return `<button class="row" data-pv="${i}" style="border-left-color:${col}"><span><span class="n">${esc(d.name||"")}</span><br><span class="sub">${esc(d.prop||"")} · ${esc(d.email||"")}</span></span><span class="b num ${b<0?"neg":""}">${eur(b)}</span></button>`}).join("");
+ return `<div class="card"><h2 style="font-size:24px">Portal admin</h2><p class="sub">Only you see this page. Owners see only their own account.</p></div>
+ <div class="tiles"><div class="card tile"><h3>Owners on the portal</h3><div class="v num">${L.length}</div></div>
+ <div class="card tile"><h3>Red · amber · green</h3><div class="v num"><span class="neg">${red}</span> · <span style="color:var(--warn)">${amb}</span> · <span class="pos">${grn}</span></div></div>
+ <div class="card tile"><h3>Last update</h3><div class="v" style="font-size:20px">${last?esc(new Date(last).toLocaleString(loc(),{dateStyle:"medium",timeStyle:"short"})):"–"}</div></div></div>
+ <div class="card stack"><h3>Update the portal</h3><p class="sub" style="margin:0">In the Owner Float Ledger press “Export for portal”, then choose that file here.</p>
+ <label>Portal file (.json)<input type="file" id="up" accept=".json,application/json"></label>${S.amsg}</div>
+ <div class="card"><h3>Owners (click to see what the owner sees)</h3><div class="stack" style="gap:8px">${rows||'<p class="sub">Nothing uploaded yet.</p>'}</div></div>`;
+}
+async function upload(f){
+ try{const j=JSON.parse(await f.text());const os=(j&&j.owners||[]).filter(o=>o&&typeof o.email==="string"&&/^[^@\s\/]+@[^@\s\/]+$/.test(o.email));
+  if(!os.length)throw new Error("empty");
+  for(let i=0;i<os.length;i+=400){const b=writeBatch(db);os.slice(i,i+400).forEach(o=>b.set(doc(db,"portal",o.email.toLowerCase()),o));await b.commit()}
+  S.amsg=`<div class="note ok">${os.length} owners updated.</div>`}
+ catch(e){S.amsg=`<div class="note bad">Not uploaded: ${e&&e.message==="empty"?"no owners with an email in this file":"wrong file or no permission"}.</div>`}
+ await loadList();
+}
 function render(){
  document.documentElement.lang=S.lang;document.title="Proluna · "+t("sub");$("t-sub").textContent=t("sub");
  document.querySelectorAll("[data-lang]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===S.lang));
  $("out").hidden=!S.user;$("out").textContent=t("out");
- $("view").innerHTML=S.state==="login"?loginView():S.state==="loading"?`<div class="card sub">${t("load")}</div>`:S.state==="none"?`<div class="card"><div class="note warn">${t("none")}</div><p class="sub">${t("q")}</p></div>`:stView();
+ $("view").innerHTML=S.state==="login"?loginView():S.state==="loading"?`<div class="card sub">${t("load")}</div>`:S.state==="none"?`<div class="card"><div class="note warn">${t("none")}</div><p class="sub">${t("q")}</p></div>`:S.state==="admin"?adminView():(S.preview?`<div><button class="btn alt" id="back">← All owners</button></div>`:"")+stView();
 }
 document.addEventListener("click",async e=>{
  const b=e.target.closest("button");if(!b)return;
  if(b.dataset.lang){S.lang=b.dataset.lang;try{localStorage.setItem("pl_lang",S.lang)}catch(_){}render()}
  else if(b.dataset.f){S.filter=b.dataset.f;render()}
  else if(b.id==="out"){await signOut(auth)}
+ else if(b.id==="back"){S.preview=false;S.data=null;S.state="admin";render()}
+ else if(b.dataset.pv!=null){S.data=S.list[+b.dataset.pv];S.preview=true;S.filter="all";S.state="ok";render();window.scrollTo(0,0)}
  else if(b.id==="reset"){const m=($("l-mail").value||"").trim();if(!m){$("l-mail").focus();return}
   try{await sendPasswordResetEmail(auth,m)}catch(_){}S.msg=`<div class="note ok">${t("sent")}</div>`;render()}
 });
+document.addEventListener("change",e=>{if(e.target.id==="up"&&e.target.files[0])upload(e.target.files[0])});
 document.addEventListener("submit",async e=>{
  if(e.target.id!=="f-login")return;e.preventDefault();
  const m=$("l-mail").value.trim(),p=$("l-pass").value;
  try{await signInWithEmailAndPassword(auth,m,p);S.msg=""}catch(err){S.msg=`<div class="note bad">${err&&err.code==="auth/too-many-requests"?t("many"):t("bad")}</div>`;render()}
 });
 onAuthStateChanged(auth,async u=>{
- S.user=u;S.data=null;
+ S.user=u;S.data=null;S.preview=false;S.amsg="";
  if(!u){S.state="login";render();return}
  S.state="loading";render();
+ if(String(u.email||"").toLowerCase()===ADMIN){S.state="admin";await loadList();return}
  try{const s=await getDoc(doc(db,"portal",String(u.email||"").toLowerCase()));
   if(s.exists()){S.data=s.data();let saved="";try{saved=localStorage.getItem("pl_lang")||""}catch(_){}if(S.data.lang&&!saved)S.lang=S.data.lang;S.state="ok"}else S.state="none"}
  catch(_){S.state="none"}

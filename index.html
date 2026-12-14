@@ -88,6 +88,14 @@ td+td{padding-left:16px}
 .mv:last-child{border-bottom:0}
 .mv .d{flex:1;min-width:0}.mv .a{font-weight:600;white-space:nowrap}.mv .a.pos{color:#1b7a4e}
 @media(max-width:560px){.hero{padding:24px}.hero .balance{font-size:40px}.stats{grid-template-columns:1fr}}
+.payrow{display:flex;justify-content:space-between;gap:16px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.payrow:last-child{border-bottom:0}
+.payrow .k{font-size:13px;color:var(--mute)}.payrow .val{font-weight:500;word-break:break-all}
+.copy{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 14px;font-size:13px;cursor:pointer;white-space:nowrap}
+.copy:hover{border-color:var(--ink)}
+.paygrid{display:grid;grid-template-columns:1fr 200px;gap:32px;align-items:start}
+.qr{text-align:center}.qr svg{width:168px;height:168px;display:block;margin:0 auto 8px}
+@media(max-width:560px){.paygrid{grid-template-columns:1fr}}
 [hidden]{display:none!important}
 </style>
 </head>
@@ -99,6 +107,7 @@ td+td{padding-left:16px}
 </div></header>
 <main class="wrap" id="view" aria-live="polite"></main>
 <div class="foot">Proluna Properties Lda · Rua Primeiro de Maio 32, 8800-360 Tavira · <a href="mailto:Reinierproluna@gmail.com">Reinierproluna@gmail.com</a> · +351 962 566 421</div>
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
 import {getAuth,onAuthStateChanged,signInWithEmailAndPassword,sendPasswordResetEmail,signOut,setPersistence,browserSessionPersistence} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
@@ -144,6 +153,16 @@ const T={
  tin:{en:"Received",pt:"Recebido",nl:"Ontvangen"},
  tout:{en:"Paid on your behalf",pt:"Pago em seu nome",nl:"Voor u betaald"},
  tfee:{en:"Proluna fees",pt:"Honorários Proluna",nl:"Proluna fees"},
+ howpay:{en:"How to pay",pt:"Como pagar",nl:"Zo betaalt u"},
+ bank:{en:"Bank transfer from your own bank",pt:"Transferência a partir do seu banco",nl:"Overboeking vanaf uw eigen bank"},
+ holder:{en:"Account holder",pt:"Titular",nl:"Rekeninghouder"},
+ amount:{en:"Amount",pt:"Valor",nl:"Bedrag"},
+ refl:{en:"Reference",pt:"Referência",nl:"Omschrijving"},
+ copy:{en:"Copy",pt:"Copiar",nl:"Kopieer"},copied:{en:"Copied",pt:"Copiado",nl:"Gekopieerd"},
+ scan:{en:"Or scan with your banking app",pt:"Ou leia com a app do seu banco",nl:"Of scan met uw bank-app"},
+ online:{en:"Prefer to pay by card or with Wise?",pt:"Prefere pagar com cartão ou Wise?",nl:"Liever met kaart of Wise betalen?"},
+ onlinebtn:{en:"Pay online",pt:"Pagar online",nl:"Online betalen"},
+ seebelow:{en:"Payment details below",pt:"Dados de pagamento abaixo",nl:"Betaalgegevens hieronder"},
  q:{en:"Questions about your account? Contact Reinier: Reinierproluna@gmail.com or +351 962 566 421.",pt:"Dúvidas sobre a conta? Contacte Reinier: Reinierproluna@gmail.com ou +351 962 566 421.",nl:"Vragen over je rekening? Neem contact op met Reinier: Reinierproluna@gmail.com of +351 962 566 421."}
 };
 const ADMIN="reinierproluna@gmail.com";
@@ -167,11 +186,23 @@ function loginView(){
 }
 const ICON={in:'<svg viewBox="0 0 24 24"><path d="M17 7L7 17M7 9v8h8"/></svg>',cost:'<svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg>',fee:'<svg viewBox="0 0 24 24"><path d="M7 3h7l4 4v14H7zM10 12h5M10 16h5"/></svg>'};
 const kind=t=>t==="paid"||t==="rental"?"in":t==="fee"?"fee":"cost";
+function qrSvg(text){try{const q=window.qrcode(0,"M");q.addData(text);q.make();return q.createSvgTag({cellSize:4,margin:0,scalable:true})}catch(_){return ""}}
+function payCard(d,ask,pay){
+ const b=d.bank,ref=String(d.prop||d.name||"").slice(0,60),amt=ask.toFixed(2),iban=String(b.iban).replace(/\s+/g,"");
+ const epc=["BCD","002","1","SCT",String(b.bic||"").replace(/\s+/g,""),String(b.name||"").slice(0,70),iban,"EUR"+amt,"","",ref].join("\n");
+ const row=(k,v,c)=>`<div class="payrow"><div><div class="k">${k}</div><div class="val num">${esc(v)}</div></div><button class="copy" data-copy="${esc(c==null?v:c)}">${t("copy")}</button></div>`;
+ const qr=qrSvg(epc);
+ return `<div class="card" id="pay"><h3 style="font-size:18px;margin-bottom:4px">${t("howpay")}</h3><p class="sub" style="margin-bottom:16px">${t("bank")}</p>
+ <div class="paygrid"><div>${row(t("holder"),b.name||"")}${row("IBAN",b.iban,iban)}${b.bic?row("BIC / SWIFT",b.bic):""}${row(t("amount"),eur(ask),amt)}${row(t("refl"),ref)}</div>
+ ${qr?`<div class="qr">${qr}<p class="sub" style="font-size:13px">${t("scan")}</p></div>`:""}</div>
+ ${pay?`<p class="sub" style="margin-top:24px">${t("online")} <a href="${esc(pay)}" target="_blank" rel="noopener">${t("onlinebtn")} →</a></p>`:""}</div>`;
+}
 function stView(){
  const d=S.data,b=+d.bal||0,min=+d.min||0,st=b<0?"red":b<min?"amber":"green";
  const ask=Math.max(0,Math.round((min-b)*100)/100),pct=min>0?Math.max(0,Math.min(100,Math.round(b/min*100))):100;
  const all=d.rows||[],rows=all.filter(r=>S.filter==="all"||(S.filter==="in"?kind(r.t)==="in":r.t===S.filter));
  const sum=k=>all.filter(r=>kind(r.t)===k).reduce((s,r)=>s+Math.abs(+r.amt||0),0);
+ const bk=d.bank&&d.bank.iban?d.bank:null;
  const pay=typeof d.payLink==="string"&&/^https:\/\/wise\.com\//.test(d.payLink)?d.payLink:"";
  const list=rows.slice().reverse().map(r=>{const a=+r.amt||0,k=kind(r.t);return `<div class="mv"><span class="ic ${k}">${ICON[k]}</span><div class="d"><div>${esc(r.desc||t(r.t))}</div><div class="sub">${dfmt(r.d)} · ${esc(t(r.t))}${r.ref?" · "+esc(r.ref):""}</div></div><div class="a num ${a>0?"pos":""}">${a<0?"−":"+"}${eur(Math.abs(a))}</div></div>`}).join("");
  const open=S.filter==="all"&&d.open?`<div class="mv"><span class="ic cost"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></span><div class="d"><div>${t("opening")}</div><div class="sub">${dfmt(d.open.d)}</div></div><div class="a num">${eur(d.open.amt)}</div></div>`:"";
@@ -181,8 +212,9 @@ function stView(){
   <p class="balance num">${eur(b)}</p>
   <div class="bar"><i style="width:${pct}%"></i></div>
   <p class="sub" style="margin-top:8px">${t("min")} ${eur(min)}</p>
-  ${ask>0?`<div class="topup"><div><p class="label" style="margin-bottom:4px">${t("ask")}</p><p class="amt num">${eur(ask)}</p><p class="sub">${t("askwhy")}</p></div>${pay?`<div style="text-align:center"><a class="paybtn" href="${esc(pay)}" target="_blank" rel="noopener">${t("pay")} →</a><p class="sub" style="margin-top:8px;font-size:12px">${t("payhint")}</p></div>`:""}</div>`:""}
+  ${ask>0?`<div class="topup"><div><p class="label" style="margin-bottom:4px">${t("ask")}</p><p class="amt num">${eur(ask)}</p><p class="sub">${t("askwhy")}</p></div>${bk?`<a class="paybtn" href="#pay">${t("howpay")} ↓</a>`:pay?`<div style="text-align:center"><a class="paybtn" href="${esc(pay)}" target="_blank" rel="noopener">${t("pay")} →</a><p class="sub" style="margin-top:8px;font-size:12px">${t("payhint")}</p></div>`:""}</div>`:""}
  </div>
+ ${ask>0&&bk?payCard(d,ask,pay):""}
  <div class="stats">
   <div class="stat"><span class="ic in">${ICON.in}</span><div class="v num">${eur(sum("in"))}</div><p class="sub">${t("tin")}</p></div>
   <div class="stat"><span class="ic cost">${ICON.cost}</span><div class="v num">${eur(sum("cost"))}</div><p class="sub">${t("tout")}</p></div>
@@ -211,6 +243,7 @@ function adminView(){
 async function upload(f){
  try{const j=JSON.parse(await f.text());const os=(j&&j.owners||[]).filter(o=>o&&typeof o.email==="string"&&/^[^@\s\/]+@[^@\s\/]+$/.test(o.email));
   if(!os.length)throw new Error("empty");
+  const bank=j.bank&&typeof j.bank.iban==="string"&&j.bank.iban.trim()?{name:String(j.bank.name||""),iban:j.bank.iban.trim(),bic:String(j.bank.bic||"")}:null;os.forEach(o=>{if(bank)o.bank=bank;else delete o.bank});
   const keep=new Set(os.map(o=>o.email.toLowerCase()));const old=(await getDocs(collection(db,"portal"))).docs.filter(d=>!keep.has(d.id));
   for(let i=0;i<os.length;i+=400){const b=writeBatch(db);os.slice(i,i+400).forEach(o=>b.set(doc(db,"portal",o.email.toLowerCase()),o));await b.commit()}
   for(let i=0;i<old.length;i+=400){const b=writeBatch(db);old.slice(i,i+400).forEach(d=>b.delete(d.ref));await b.commit()}
@@ -228,6 +261,7 @@ document.addEventListener("click",async e=>{
  const b=e.target.closest("button");if(!b)return;
  if(b.dataset.lang){S.lang=b.dataset.lang;try{localStorage.setItem("pl_lang",S.lang)}catch(_){}render()}
  else if(b.dataset.f){S.filter=b.dataset.f;render()}
+ else if(b.dataset.copy!=null){try{await navigator.clipboard.writeText(b.dataset.copy);b.textContent=t("copied");setTimeout(()=>{b.textContent=t("copy")},1500)}catch(_){}}
  else if(b.id==="out"){await signOut(auth)}
  else if(b.id==="back"){S.preview=false;S.data=null;S.state="admin";render()}
  else if(b.dataset.pv!=null){S.data=S.list[+b.dataset.pv];S.preview=true;S.filter="all";S.state="ok";render();window.scrollTo(0,0)}

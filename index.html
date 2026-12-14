@@ -175,8 +175,10 @@ function adminView(){
 async function upload(f){
  try{const j=JSON.parse(await f.text());const os=(j&&j.owners||[]).filter(o=>o&&typeof o.email==="string"&&/^[^@\s\/]+@[^@\s\/]+$/.test(o.email));
   if(!os.length)throw new Error("empty");
+  const keep=new Set(os.map(o=>o.email.toLowerCase()));const old=(await getDocs(collection(db,"portal"))).docs.filter(d=>!keep.has(d.id));
   for(let i=0;i<os.length;i+=400){const b=writeBatch(db);os.slice(i,i+400).forEach(o=>b.set(doc(db,"portal",o.email.toLowerCase()),o));await b.commit()}
-  S.amsg=`<div class="note ok">${os.length} owners updated.</div>`}
+  for(let i=0;i<old.length;i+=400){const b=writeBatch(db);old.slice(i,i+400).forEach(d=>b.delete(d.ref));await b.commit()}
+  S.amsg=`<div class="note ok">${os.length} owners updated${old.length?", "+old.length+" no longer in the file removed":""}.</div>`}
  catch(e){S.amsg=`<div class="note bad">Not uploaded: ${e&&e.message==="empty"?"no owners with an email in this file":"wrong file or no permission"}.</div>`}
  await loadList();
 }

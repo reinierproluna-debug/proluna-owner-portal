@@ -7,51 +7,63 @@
 <title>Proluna · Owner account</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f4f6f8;--card:#fff;--ink:#14212b;--mute:#5d6b77;--line:#dde3e8;--accent:#0f6e7a;--accent-ink:#fff;--good:#1b8a5a;--good-bg:#e3f4ec;--bad:#c8402f;--bad-bg:#fbe9e6;--warn:#b7791f;--warn-bg:#fdf1db;--wise:#9fe870;--wise-ink:#163300;--disp:'Bricolage Grotesque','DM Sans',system-ui,sans-serif;--body:'DM Sans',system-ui,-apple-system,'Segoe UI',sans-serif;color-scheme:light}
-@media (prefers-color-scheme:dark){:root{--bg:#0e161c;--card:#16212a;--ink:#e8eef2;--mute:#97a6b2;--line:#27343f;--accent:#4fc1cf;--accent-ink:#06242a;--good:#4cc790;--good-bg:#12332a;--bad:#ff7d6b;--bad-bg:#3a1c18;--warn:#f0b955;--warn-bg:#392c14;color-scheme:dark}}
+:root{--bg:#f5f5f7;--card:#fff;--ink:#1d1d1f;--mute:#6e6e73;--line:#e5e5ea;--accent:#1f4e5f;--accent-ink:#fff;--ok:#2e7d5b;--warn:#b7791f;--bad:#b3443a;--font:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;color-scheme:light}
 *{box-sizing:border-box}html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.45}
-h1,h2{font-family:var(--disp);margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased}
+h1,h2,h3{margin:0;font-weight:600;letter-spacing:-.01em}
 button,input{font:inherit;color:inherit}
-:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+a{color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .num{font-variant-numeric:tabular-nums}
 .top{background:var(--card);border-bottom:1px solid var(--line)}
-.top-in{max-width:760px;margin:0 auto;padding:12px 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-.brand{font-family:var(--disp);font-weight:700;font-size:20px;margin-right:auto}
-.brand small{display:block;font-family:var(--body);font-weight:500;font-size:13px;color:var(--mute)}
-.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px;background:var(--bg)}
-.seg button{border:0;background:transparent;padding:6px 11px;border-radius:999px;cursor:pointer;font-weight:600;color:var(--mute)}
-.seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
-.wrap{max-width:760px;margin:0 auto;padding:16px;display:grid;gap:14px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
-.card h3{font-size:15px;color:var(--mute);font-weight:700;margin:0 0 8px}
-.big{font-family:var(--disp);font-size:clamp(46px,13vw,68px);font-weight:700;line-height:1}
-.pill{display:inline-block;border-radius:999px;padding:5px 14px;font-weight:700;font-size:14px;color:#fff}
-.sub{color:var(--mute);font-size:14px}
-.btn{border:0;background:var(--accent);color:var(--accent-ink);padding:12px 18px;border-radius:12px;font-weight:700;cursor:pointer;min-height:48px;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px}
-.btn.alt{background:var(--bg);color:var(--ink);border:1px solid var(--line)}
-.btn.wise{background:var(--wise);color:var(--wise-ink);font-size:19px}
-.link{background:none;border:0;color:var(--accent);cursor:pointer;padding:0;text-decoration:underline;font-weight:600}
-label{display:flex;flex-direction:column;gap:5px;font-size:14px;color:var(--mute);font-weight:600}
-input{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:11px 12px;min-height:48px;width:100%}
-.stack{display:grid;gap:12px}
-.note{border-radius:12px;padding:11px 14px;font-size:15px}
-.note.ok{background:var(--good-bg);color:var(--good)}.note.bad{background:var(--bad-bg);color:var(--bad)}.note.warn{background:var(--warn-bg);color:var(--warn)}
-.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:12px}
-.tile .v{font-family:var(--disp);font-size:28px;font-weight:700}
+.top-in{max-width:720px;margin:0 auto;padding:16px 24px;display:flex;gap:24px;align-items:center}
+.brand{font-weight:600;font-size:17px;letter-spacing:-.01em;margin-right:auto}
+.brand small{font-weight:400;font-size:14px;color:var(--mute);margin-left:8px}
+.seg{display:inline-flex;gap:12px}
+.seg button{border:0;background:none;padding:4px 0;cursor:pointer;font-size:14px;color:var(--mute)}
+.seg button[aria-pressed="true"]{color:var(--ink);font-weight:600}
+.textbtn{border:0;background:none;padding:4px 0;cursor:pointer;font-size:14px;color:var(--mute)}
+.textbtn:hover,.seg button:hover{color:var(--ink)}
+.wrap{max-width:720px;margin:0 auto;padding:32px 24px 16px;display:grid;gap:24px}
+.card{background:var(--card);border-radius:12px;padding:32px}
+.label{font-size:13px;color:var(--mute);margin:0 0 8px;font-weight:500}
+.title{font-size:22px}
+.balance{font-size:44px;font-weight:600;letter-spacing:-.02em;line-height:1.1;margin:0}
+.status{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--mute)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--ok);flex:none}
+.sub{color:var(--mute);font-size:14px;margin:0}
+.head{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;flex-wrap:wrap;margin-bottom:32px}
+.req{border-top:1px solid var(--line);margin-top:32px;padding-top:24px;display:flex;justify-content:space-between;gap:16px 24px;align-items:center;flex-wrap:wrap}
+.req b{font-weight:600}
+.btn{border:0;background:var(--accent);color:var(--accent-ink);padding:12px 24px;border-radius:10px;font-weight:500;cursor:pointer;min-height:44px;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.btn:hover{filter:brightness(1.1)}
+.link{background:none;border:0;color:var(--accent);cursor:pointer;padding:0;text-decoration:underline}
+label{display:flex;flex-direction:column;gap:8px;font-size:14px;color:var(--mute)}
+input{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:12px;min-height:44px;width:100%}
+.stack{display:grid;gap:16px}
+.narrow{max-width:400px;margin:32px auto 0;width:100%}
+.note{font-size:14px;margin:0;color:var(--mute)}
+.note.bad{color:var(--bad)}.note.ok{color:var(--ok)}
+.figs{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.figs .v{font-size:20px;font-weight:600;letter-spacing:-.01em}
+.tabs{display:flex;gap:24px;border-bottom:1px solid var(--line);margin:0 0 8px}
+.tabs button{border:0;background:none;padding:0 0 12px;cursor:pointer;font-size:14px;color:var(--mute);border-bottom:2px solid transparent;margin-bottom:-1px}
+.tabs button[aria-pressed="true"]{color:var(--ink);font-weight:600;border-bottom-color:var(--ink)}
 .tw{overflow-x:auto}
 table{border-collapse:collapse;width:100%;font-size:15px}
-td{padding:10px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+td{padding:16px 0;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:0}
+td+td{padding-left:16px}
 .r{text-align:right;white-space:nowrap}
-.neg{color:var(--bad)}.pos{color:var(--good)}
-.chips{display:flex;flex-wrap:wrap;gap:6px}
-.chips button{border:1px solid var(--line);background:var(--card);padding:7px 13px;border-radius:999px;cursor:pointer;font-weight:600}
-.chips button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
-.foot{text-align:center;color:var(--mute);font-size:13px;padding:10px 16px 30px}
-.row{display:grid;grid-template-columns:1fr auto;gap:4px 12px;align-items:center;padding:12px 14px;border:1px solid var(--line);border-left:7px solid var(--mute);background:var(--card);border-radius:12px;cursor:pointer;text-align:left;width:100%}
-.row .n{font-weight:700}.row .b{font-family:var(--disp);font-size:22px;font-weight:700}
+.row{display:flex;justify-content:space-between;gap:16px;align-items:center;padding:16px 0;border:0;border-bottom:1px solid var(--line);background:none;cursor:pointer;text-align:left;width:100%}
+.row:last-child{border-bottom:0}
+.row:hover .n{color:var(--accent)}
+.row .n{font-weight:500}
+.foot{max-width:720px;margin:0 auto;color:var(--mute);font-size:13px;padding:16px 24px 48px}
+.foot a{color:var(--mute)}
+@media(max-width:560px){.card{padding:24px}.balance{font-size:36px}.figs{grid-template-columns:1fr;gap:16px}.brand small{display:none}}
 [hidden]{display:none!important}
 </style>
 </head>
@@ -59,7 +71,7 @@ td{padding:10px 6px;border-bottom:1px solid var(--line);vertical-align:top}
 <header class="top"><div class="top-in">
  <div class="brand">Proluna Properties<small id="t-sub"></small></div>
  <div class="seg" role="group" aria-label="Language"><button data-lang="en">EN</button><button data-lang="pt">PT</button><button data-lang="nl">NL</button></div>
- <button class="btn alt" id="out" hidden></button>
+ <button class="textbtn" id="out" hidden></button>
 </div></header>
 <main class="wrap" id="view" aria-live="polite"></main>
 <div class="foot">Proluna Properties Lda · Rua Primeiro de Maio 32, 8800-360 Tavira · <a href="mailto:Reinierproluna@gmail.com">Reinierproluna@gmail.com</a> · +351 962 566 421</div>
@@ -85,29 +97,29 @@ const T={
  out:{en:"Sign out",pt:"Sair",nl:"Uitloggen"},
  load:{en:"Loading your account…",pt:"A carregar a sua conta…",nl:"Je rekening wordt geladen…"},
  none:{en:"Your account is not available yet. Please contact us.",pt:"A sua conta ainda não está disponível. Contacte-nos, por favor.",nl:"Je rekening is nog niet beschikbaar. Neem contact met ons op."},
- balance:{en:"Your property account balance",pt:"Saldo da conta do imóvel",nl:"Saldo van je beheerrekening"},
+ balance:{en:"Account balance",pt:"Saldo da conta",nl:"Saldo"},
  min:{en:"Minimum balance",pt:"Saldo mínimo",nl:"Minimumsaldo"},
- green:{en:"All good",pt:"Em ordem",nl:"In orde"},
- amber:{en:"Below minimum",pt:"Abaixo do mínimo",nl:"Onder het minimum"},
- red:{en:"Top-up needed",pt:"Reforço necessário",nl:"Aanvulling nodig"},
- ask:{en:"Please transfer",pt:"Por favor transfira",nl:"Graag over te maken"},
- askwhy:{en:"This brings your account back to the minimum balance we keep to pay your running costs.",pt:"Isto repõe a conta no saldo mínimo que mantemos para pagar as despesas correntes.",nl:"Daarmee staat je rekening weer op het minimumsaldo dat wij aanhouden voor de lopende kosten."},
- pay:{en:"Pay with Wise",pt:"Pagar com Wise",nl:"Betalen met Wise"},
- payhint:{en:"Card or bank transfer. Please mention your name and property.",pt:"Cartão ou transferência. Indique o seu nome e o imóvel.",nl:"Kaart of overboeking. Vermeld je naam en de woning."},
+ green:{en:"Up to date",pt:"Em dia",nl:"Op orde"},
+ amber:{en:"Top-up requested",pt:"Reforço solicitado",nl:"Aanvulling gevraagd"},
+ red:{en:"Top-up requested",pt:"Reforço solicitado",nl:"Aanvulling gevraagd"},
+ ask:{en:"Top-up requested",pt:"Reforço solicitado",nl:"Gevraagde aanvulling"},
+ askwhy:{en:"Covers running costs and restores the minimum balance.",pt:"Cobre as despesas correntes e repõe o saldo mínimo.",nl:"Dekt de lopende kosten en herstelt het minimumsaldo."},
+ pay:{en:"Pay",pt:"Pagar",nl:"Betalen"},
+ payhint:{en:"Secure payment by card or bank transfer, via Wise.",pt:"Pagamento seguro por cartão ou transferência, via Wise.",nl:"Veilig betalen met kaart of overboeking, via Wise."},
  moves:{en:"Movements",pt:"Movimentos",nl:"Mutaties"},
  opening:{en:"Opening balance",pt:"Saldo inicial",nl:"Beginsaldo"},
  all:{en:"All",pt:"Tudo",nl:"Alles"},
  costs:{en:"Costs",pt:"Despesas",nl:"Kosten"},
  fees:{en:"Our fees",pt:"Honorários",nl:"Onze fees"},
  ins:{en:"Payments in",pt:"Entradas",nl:"Betalingen"},
- cost:{en:"Cost paid for you",pt:"Despesa paga por si",nl:"Kosten voor jou betaald"},
+ cost:{en:"Paid on your behalf",pt:"Pago em seu nome",nl:"Voor u betaald"},
  fee:{en:"Proluna fee",pt:"Honorário Proluna",nl:"Proluna fee"},
- paid:{en:"Paid in by you",pt:"Pago por si",nl:"Door jou betaald"},
+ paid:{en:"Payment received",pt:"Pagamento recebido",nl:"Betaling ontvangen"},
  rental:{en:"Rental income",pt:"Renda",nl:"Huurinkomsten"},
  upd:{en:"Last updated",pt:"Atualizado em",nl:"Bijgewerkt op"},
- tin:{en:"In this period",pt:"Neste período",nl:"In deze periode"},
- tout:{en:"Paid for you",pt:"Pago por si",nl:"Voor jou betaald"},
- tfee:{en:"Fees",pt:"Honorários",nl:"Fees"},
+ tin:{en:"Received",pt:"Recebido",nl:"Ontvangen"},
+ tout:{en:"Paid on your behalf",pt:"Pago em seu nome",nl:"Voor u betaald"},
+ tfee:{en:"Proluna fees",pt:"Honorários Proluna",nl:"Proluna fees"},
  q:{en:"Questions about your account? Contact Reinier: Reinierproluna@gmail.com or +351 962 566 421.",pt:"Dúvidas sobre a conta? Contacte Reinier: Reinierproluna@gmail.com ou +351 962 566 421.",nl:"Vragen over je rekening? Neem contact op met Reinier: Reinierproluna@gmail.com of +351 962 566 421."}
 };
 const ADMIN="reinierproluna@gmail.com";
@@ -120,57 +132,55 @@ const dfmt=d=>{try{return new Intl.DateTimeFormat(loc(),{day:"numeric",month:"sh
 const $=id=>document.getElementById(id);
 
 function loginView(){
- return `<div class="card stack"><h2 style="font-size:26px">${t("signin")}</h2>
+ return `<div class="card stack narrow"><h2 class="title">${t("signin")}</h2>
  <form id="f-login" class="stack" novalidate>
   <label>${t("email")}<input id="l-mail" type="email" autocomplete="username" required></label>
   <label>${t("pass")}<input id="l-pass" type="password" autocomplete="current-password" required></label>
   <button class="btn" type="submit">${t("signin")}</button>
  </form>
  ${S.msg}
- <div class="sub">${t("forgot")} <button class="link" id="reset">${t("sendlink")}</button></div></div>`;
+ <p class="sub">${t("forgot")} <button class="link" id="reset">${t("sendlink")}</button></p></div>`;
 }
 function stView(){
- const d=S.data,b=+d.bal||0,min=+d.min||0,st=b<0?"red":b<min?"amber":"green",col={red:"var(--bad)",amber:"var(--warn)",green:"var(--good)"}[st];
+ const d=S.data,b=+d.bal||0,min=+d.min||0,st=b<0?"red":b<min?"amber":"green";
  const ask=Math.max(0,Math.round((min-b)*100)/100);
- const rows=(d.rows||[]).filter(r=>S.filter==="all"||(S.filter==="in"?(r.t==="paid"||r.t==="rental"):r.t===S.filter));
- const tin=(d.rows||[]).filter(r=>r.t==="paid"||r.t==="rental").reduce((s,r)=>s+Math.abs(+r.amt||0),0);
- const tout=(d.rows||[]).filter(r=>r.t==="cost").reduce((s,r)=>s+Math.abs(+r.amt||0),0);
- const tfee=(d.rows||[]).filter(r=>r.t==="fee").reduce((s,r)=>s+Math.abs(+r.amt||0),0);
+ const all=d.rows||[],rows=all.filter(r=>S.filter==="all"||(S.filter==="in"?(r.t==="paid"||r.t==="rental"):r.t===S.filter));
+ const sum=f=>all.filter(f).reduce((s,r)=>s+Math.abs(+r.amt||0),0);
+ const tin=sum(r=>r.t==="paid"||r.t==="rental"),tout=sum(r=>r.t==="cost"),tfee=sum(r=>r.t==="fee");
  const pay=typeof d.payLink==="string"&&/^https:\/\/wise\.com\//.test(d.payLink)?d.payLink:"";
- const list=rows.slice().reverse().map(r=>{const a=+r.amt||0;return `<tr><td style="white-space:nowrap">${dfmt(r.d)}</td><td><b>${esc(t(r.t))}</b><div class="sub">${esc(r.desc||"")}${r.ref?" · "+esc(r.ref):""}</div></td><td class="r num ${a<0?"neg":"pos"}">${a<0?"−":"+"}${eur(Math.abs(a))}</td><td class="r num sub">${r.run!=null?eur(r.run):""}</td></tr>`}).join("");
- return `<div class="card" style="border-left:8px solid ${col}">
-  <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:flex-start"><div><h2 style="font-size:24px">${esc(d.prop||d.name||"")}</h2><div class="sub">${esc(d.name||"")}</div></div><span class="pill" style="background:${col}">${t(st)}</span></div>
-  <div class="sub" style="margin-top:14px">${t("balance")}</div>
-  <div class="big num ${b<0?"neg":"pos"}" style="margin:6px 0">${eur(b)}</div>
-  <div class="sub">${t("min")}: <b>${eur(min)}</b></div>
-  ${ask>0?`<div class="note bad" style="margin-top:14px;font-size:18px">${t("ask")} <b class="num">${eur(ask)}</b><div class="sub" style="color:inherit;margin-top:4px">${t("askwhy")}</div></div>
-  ${pay?`<div style="margin-top:12px"><a class="btn wise" href="${esc(pay)}" target="_blank" rel="noopener">${t("pay")} · ${eur(ask)}</a><div class="sub" style="margin-top:6px">${t("payhint")}</div></div>`:""}`:""}
+ const list=rows.slice().reverse().map(r=>{const a=+r.amt||0;return `<tr><td class="sub" style="white-space:nowrap">${dfmt(r.d)}</td><td>${esc(r.desc||t(r.t))}<div class="sub">${esc(t(r.t))}${r.ref?" · "+esc(r.ref):""}</div></td><td class="r num">${a<0?"−":"+"}${eur(Math.abs(a))}</td></tr>`}).join("");
+ const open=S.filter==="all"&&d.open?`<tr><td class="sub" style="white-space:nowrap">${dfmt(d.open.d)}</td><td>${t("opening")}</td><td class="r num">${eur(d.open.amt)}</td></tr>`:"";
+ return `<div class="card">
+  <div class="head"><div><h2 class="title">${esc(d.prop||d.name||"")}</h2><p class="sub">${esc(d.name||"")}</p></div><span class="status"><span class="dot" style="background:${st==="green"?"var(--ok)":"var(--warn)"}"></span>${t(st)}</span></div>
+  <p class="label">${t("balance")}</p>
+  <p class="balance num">${eur(b)}</p>
+  <p class="sub" style="margin-top:8px">${t("min")} ${eur(min)}</p>
+  ${ask>0?`<div class="req"><div><p class="label">${t("ask")}</p><p style="margin:0;font-size:20px"><b class="num">${eur(ask)}</b></p><p class="sub">${t("askwhy")}</p></div>${pay?`<div><a class="btn" href="${esc(pay)}" target="_blank" rel="noopener">${t("pay")} ${eur(ask)}</a></div>`:""}</div>${pay?`<p class="sub" style="margin-top:16px">${t("payhint")}</p>`:""}`:""}
  </div>
- <div class="tiles">
-  <div class="card tile"><h3>${t("tin")}</h3><div class="v num pos">${eur(tin)}</div></div>
-  <div class="card tile"><h3>${t("tout")}</h3><div class="v num neg">${eur(tout)}</div></div>
-  <div class="card tile"><h3>${t("tfee")}</h3><div class="v num">${eur(tfee)}</div></div>
+ <div class="card figs">
+  <div><p class="label">${t("tin")}</p><div class="v num">${eur(tin)}</div></div>
+  <div><p class="label">${t("tout")}</p><div class="v num">${eur(tout)}</div></div>
+  <div><p class="label">${t("tfee")}</p><div class="v num">${eur(tfee)}</div></div>
  </div>
- <div class="card"><h3>${t("moves")}</h3>
-  <div class="chips" style="margin-bottom:10px">${[["all","all"],["cost","costs"],["fee","fees"],["in","ins"]].map(([k,l])=>`<button data-f="${k}" aria-pressed="${S.filter===k}">${t(l)}</button>`).join("")}</div>
-  <div class="tw"><table><tbody>${list}${S.filter==="all"&&d.open?`<tr><td style="white-space:nowrap">${dfmt(d.open.d)}</td><td><b>${t("opening")}</b></td><td></td><td class="r num sub">${eur(d.open.amt)}</td></tr>`:""}</tbody></table></div>
-  ${d.updated?`<p class="sub">${t("upd")}: ${esc(new Date(d.updated).toLocaleString(loc(),{dateStyle:"medium",timeStyle:"short"}))}</p>`:""}
- </div>
- <div class="card sub">${t("q")}</div>`;
+ <div class="card"><h3 style="font-size:17px;margin-bottom:24px">${t("moves")}</h3>
+  <div class="tabs">${[["all","all"],["cost","costs"],["fee","fees"],["in","ins"]].map(([k,l])=>`<button data-f="${k}" aria-pressed="${S.filter===k}">${t(l)}</button>`).join("")}</div>
+  <div class="tw"><table><tbody>${list}${open}</tbody></table></div>
+  ${d.updated?`<p class="sub" style="margin-top:16px">${t("upd")} ${esc(new Date(d.updated).toLocaleString(loc(),{dateStyle:"medium",timeStyle:"short"}))}</p>`:""}
+ </div>`;
 }
 async function loadList(){try{const s=await getDocs(collection(db,"portal"));S.list=s.docs.map(d=>d.data()).sort((a,b)=>String(a.name||"").localeCompare(String(b.name||"")))}catch(_){S.list=[]}render()}
 function adminView(){
  const L=S.list,red=L.filter(d=>(+d.bal||0)<0).length,amb=L.filter(d=>(+d.bal||0)>=0&&(+d.bal||0)<(+d.min||0)).length,grn=L.length-red-amb;
  const last=L.map(d=>d.updated||"").sort().pop();
- const rows=L.map((d,i)=>{const b=+d.bal||0,min=+d.min||0,col=b<0?"var(--bad)":b<min?"var(--warn)":"var(--good)";
-  return `<button class="row" data-pv="${i}" style="border-left-color:${col}"><span><span class="n">${esc(d.name||"")}</span><br><span class="sub">${esc(d.prop||"")} · ${esc(d.email||"")}</span></span><span class="b num ${b<0?"neg":""}">${eur(b)}</span></button>`}).join("");
- return `<div class="card"><h2 style="font-size:24px">Portal admin</h2><p class="sub">Only you see this page. Owners see only their own account.</p></div>
- <div class="tiles"><div class="card tile"><h3>Owners on the portal</h3><div class="v num">${L.length}</div></div>
- <div class="card tile"><h3>Red · amber · green</h3><div class="v num"><span class="neg">${red}</span> · <span style="color:var(--warn)">${amb}</span> · <span class="pos">${grn}</span></div></div>
- <div class="card tile"><h3>Last update</h3><div class="v" style="font-size:20px">${last?esc(new Date(last).toLocaleString(loc(),{dateStyle:"medium",timeStyle:"short"})):"–"}</div></div></div>
- <div class="card stack"><h3>Update the portal</h3><p class="sub" style="margin:0">In the Owner Float Ledger press “Export for portal”, then choose that file here.</p>
- <label>Portal file (.json)<input type="file" id="up" accept=".json,application/json"></label>${S.amsg}</div>
- <div class="card"><h3>Owners (click to see what the owner sees)</h3><div class="stack" style="gap:8px">${rows||'<p class="sub">Nothing uploaded yet.</p>'}</div></div>`;
+ const rows=L.map((d,i)=>{const b=+d.bal||0,min=+d.min||0,col=b<0?"var(--bad)":b<min?"var(--warn)":"var(--ok)";
+  return `<button class="row" data-pv="${i}"><span><span class="n">${esc(d.prop||d.name||"")}</span><br><span class="sub">${esc(d.name||"")} · ${esc(d.email||"")}</span></span><span class="status num" style="color:var(--ink)"><span class="dot" style="background:${col}"></span>${eur(b)}</span></button>`}).join("");
+ return `<div class="card"><div class="head" style="margin-bottom:24px"><div><h2 class="title">Portal admin</h2><p class="sub">Only you see this page.</p></div></div>
+ <div class="figs"><div><p class="label">Owners</p><div class="v num">${L.length}</div></div>
+ <div><p class="label">Below zero · below minimum · fine</p><div class="v num">${red} · ${amb} · ${grn}</div></div>
+ <div><p class="label">Last update</p><div class="v" style="font-size:16px;font-weight:500">${last?esc(new Date(last).toLocaleString(loc(),{dateStyle:"medium",timeStyle:"short"})):"–"}</div></div></div></div>
+ <div class="card stack"><h3 style="font-size:17px">Update the portal</h3><p class="sub">In the Owner Float Ledger press “Export for portal”, then choose that file here.</p>
+ <input type="file" id="up" accept=".json,application/json" aria-label="Portal file">${S.amsg}</div>
+ <div class="card"><h3 style="font-size:17px;margin-bottom:8px">Owners</h3><p class="sub" style="margin-bottom:8px">Click an owner to see what they see.</p>${rows||'<p class="sub">Nothing uploaded yet.</p>'}</div>`;
 }
 async function upload(f){
  try{const j=JSON.parse(await f.text());const os=(j&&j.owners||[]).filter(o=>o&&typeof o.email==="string"&&/^[^@\s\/]+@[^@\s\/]+$/.test(o.email));
@@ -178,15 +188,15 @@ async function upload(f){
   const keep=new Set(os.map(o=>o.email.toLowerCase()));const old=(await getDocs(collection(db,"portal"))).docs.filter(d=>!keep.has(d.id));
   for(let i=0;i<os.length;i+=400){const b=writeBatch(db);os.slice(i,i+400).forEach(o=>b.set(doc(db,"portal",o.email.toLowerCase()),o));await b.commit()}
   for(let i=0;i<old.length;i+=400){const b=writeBatch(db);old.slice(i,i+400).forEach(d=>b.delete(d.ref));await b.commit()}
-  S.amsg=`<div class="note ok">${os.length} owners updated${old.length?", "+old.length+" no longer in the file removed":""}.</div>`}
- catch(e){S.amsg=`<div class="note bad">Not uploaded: ${e&&e.message==="empty"?"no owners with an email in this file":"wrong file or no permission"}.</div>`}
+  S.amsg=`<p class="note ok">${os.length} owners updated${old.length?", "+old.length+" no longer in the file removed":""}.</p>`}
+ catch(e){S.amsg=`<p class="note bad">Not uploaded: ${e&&e.message==="empty"?"no owners with an email in this file":"wrong file or no permission"}.</p>`}
  await loadList();
 }
 function render(){
  document.documentElement.lang=S.lang;document.title="Proluna · "+t("sub");$("t-sub").textContent=t("sub");
  document.querySelectorAll("[data-lang]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===S.lang));
  $("out").hidden=!S.user;$("out").textContent=t("out");
- $("view").innerHTML=S.state==="login"?loginView():S.state==="loading"?`<div class="card sub">${t("load")}</div>`:S.state==="none"?`<div class="card"><div class="note warn">${t("none")}</div><p class="sub">${t("q")}</p></div>`:S.state==="admin"?adminView():(S.preview?`<div><button class="btn alt" id="back">← All owners</button></div>`:"")+stView();
+ $("view").innerHTML=S.state==="login"?loginView():S.state==="loading"?`<p class="sub">${t("load")}</p>`:S.state==="none"?`<div class="card stack"><p style="margin:0">${t("none")}</p><p class="sub">${t("q")}</p></div>`:S.state==="admin"?adminView():(S.preview?`<div><button class="textbtn" id="back">← All owners</button></div>`:"")+stView();
 }
 document.addEventListener("click",async e=>{
  const b=e.target.closest("button");if(!b)return;
@@ -196,13 +206,13 @@ document.addEventListener("click",async e=>{
  else if(b.id==="back"){S.preview=false;S.data=null;S.state="admin";render()}
  else if(b.dataset.pv!=null){S.data=S.list[+b.dataset.pv];S.preview=true;S.filter="all";S.state="ok";render();window.scrollTo(0,0)}
  else if(b.id==="reset"){const m=($("l-mail").value||"").trim();if(!m){$("l-mail").focus();return}
-  try{await sendPasswordResetEmail(auth,m)}catch(_){}S.msg=`<div class="note ok">${t("sent")}</div>`;render()}
+  try{await sendPasswordResetEmail(auth,m)}catch(_){}S.msg=`<p class="note ok">${t("sent")}</p>`;render()}
 });
 document.addEventListener("change",e=>{if(e.target.id==="up"&&e.target.files[0])upload(e.target.files[0])});
 document.addEventListener("submit",async e=>{
  if(e.target.id!=="f-login")return;e.preventDefault();
  const m=$("l-mail").value.trim(),p=$("l-pass").value;
- try{await signInWithEmailAndPassword(auth,m,p);S.msg=""}catch(err){S.msg=`<div class="note bad">${err&&err.code==="auth/too-many-requests"?t("many"):t("bad")}</div>`;render()}
+ try{await signInWithEmailAndPassword(auth,m,p);S.msg=""}catch(err){S.msg=`<p class="note bad">${err&&err.code==="auth/too-many-requests"?t("many"):t("bad")}</p>`;render()}
 });
 onAuthStateChanged(auth,async u=>{
  S.user=u;S.data=null;S.preview=false;S.amsg="";

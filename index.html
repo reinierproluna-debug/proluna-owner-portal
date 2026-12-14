@@ -64,6 +64,30 @@ td+td{padding-left:16px}
 .foot{max-width:720px;margin:0 auto;color:var(--mute);font-size:13px;padding:16px 24px 48px}
 .foot a{color:var(--mute)}
 @media(max-width:560px){.card{padding:24px}.balance{font-size:36px}.figs{grid-template-columns:1fr;gap:16px}.brand small{display:none}}
+.card{border-radius:20px;box-shadow:0 1px 2px rgba(0,0,0,.04),0 8px 24px rgba(20,50,60,.05)}
+.hero{background:linear-gradient(135deg,#12303a 0%,#1f4e5f 100%);color:#fff;border-radius:24px;padding:32px;box-shadow:0 12px 32px rgba(20,50,60,.22)}
+.hero .title{font-size:20px}.hero .sub,.hero .label{color:rgba(255,255,255,.72)}
+.hero .balance{font-size:52px;font-weight:700}
+.pill{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:500;background:rgba(255,255,255,.14);padding:6px 12px;border-radius:999px;white-space:nowrap}
+.bar{height:6px;border-radius:999px;background:rgba(255,255,255,.18);margin-top:16px;overflow:hidden;max-width:320px}
+.bar i{display:block;height:100%;border-radius:999px;background:#9fe870}
+.topup{background:rgba(255,255,255,.1);border-radius:16px;padding:20px 24px;margin-top:28px;display:flex;justify-content:space-between;gap:16px 24px;align-items:center;flex-wrap:wrap}
+.topup .amt{font-size:22px;font-weight:600;margin:0}
+.paybtn{background:#9fe870;color:#163300;font-weight:600;padding:14px 24px;border-radius:999px;text-decoration:none;display:inline-flex;align-items:center;gap:8px;min-height:48px;transition:transform .15s}
+.paybtn:hover{transform:translateY(-1px)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.stat{background:var(--card);border-radius:20px;padding:20px;box-shadow:0 1px 2px rgba(0,0,0,.04),0 8px 24px rgba(20,50,60,.05)}
+.stat .v{font-size:20px;font-weight:600;margin-top:12px}
+.ic{width:40px;height:40px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.ic svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ic.in{background:#e3f4ea;color:#1b7a4e}.ic.cost{background:#eef1f4;color:#3b4a57}.ic.fee{background:#e4eef1;color:#1f4e5f}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}
+.chips button{border:0;background:var(--bg);padding:8px 16px;border-radius:999px;cursor:pointer;font-size:14px;color:var(--mute)}
+.chips button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.mv{display:flex;gap:16px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.mv:last-child{border-bottom:0}
+.mv .d{flex:1;min-width:0}.mv .a{font-weight:600;white-space:nowrap}.mv .a.pos{color:#1b7a4e}
+@media(max-width:560px){.hero{padding:24px}.hero .balance{font-size:40px}.stats{grid-template-columns:1fr}}
 [hidden]{display:none!important}
 </style>
 </head>
@@ -104,8 +128,8 @@ const T={
  red:{en:"Top-up requested",pt:"Reforço solicitado",nl:"Aanvulling gevraagd"},
  ask:{en:"Top-up requested",pt:"Reforço solicitado",nl:"Gevraagde aanvulling"},
  askwhy:{en:"Covers running costs and restores the minimum balance.",pt:"Cobre as despesas correntes e repõe o saldo mínimo.",nl:"Dekt de lopende kosten en herstelt het minimumsaldo."},
- pay:{en:"Pay",pt:"Pagar",nl:"Betalen"},
- payhint:{en:"Secure payment by card or bank transfer, via Wise.",pt:"Pagamento seguro por cartão ou transferência, via Wise.",nl:"Veilig betalen met kaart of overboeking, via Wise."},
+ pay:{en:"Pay with Wise",pt:"Pagar com Wise",nl:"Betalen met Wise"},
+ payhint:{en:"Card or bank transfer",pt:"Cartão ou transferência",nl:"Kaart of overboeking"},
  moves:{en:"Movements",pt:"Movimentos",nl:"Mutaties"},
  opening:{en:"Opening balance",pt:"Saldo inicial",nl:"Beginsaldo"},
  all:{en:"All",pt:"Tudo",nl:"Alles"},
@@ -141,30 +165,32 @@ function loginView(){
  ${S.msg}
  <p class="sub">${t("forgot")} <button class="link" id="reset">${t("sendlink")}</button></p></div>`;
 }
+const ICON={in:'<svg viewBox="0 0 24 24"><path d="M17 7L7 17M7 9v8h8"/></svg>',cost:'<svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg>',fee:'<svg viewBox="0 0 24 24"><path d="M7 3h7l4 4v14H7zM10 12h5M10 16h5"/></svg>'};
+const kind=t=>t==="paid"||t==="rental"?"in":t==="fee"?"fee":"cost";
 function stView(){
  const d=S.data,b=+d.bal||0,min=+d.min||0,st=b<0?"red":b<min?"amber":"green";
- const ask=Math.max(0,Math.round((min-b)*100)/100);
- const all=d.rows||[],rows=all.filter(r=>S.filter==="all"||(S.filter==="in"?(r.t==="paid"||r.t==="rental"):r.t===S.filter));
- const sum=f=>all.filter(f).reduce((s,r)=>s+Math.abs(+r.amt||0),0);
- const tin=sum(r=>r.t==="paid"||r.t==="rental"),tout=sum(r=>r.t==="cost"),tfee=sum(r=>r.t==="fee");
+ const ask=Math.max(0,Math.round((min-b)*100)/100),pct=min>0?Math.max(0,Math.min(100,Math.round(b/min*100))):100;
+ const all=d.rows||[],rows=all.filter(r=>S.filter==="all"||(S.filter==="in"?kind(r.t)==="in":r.t===S.filter));
+ const sum=k=>all.filter(r=>kind(r.t)===k).reduce((s,r)=>s+Math.abs(+r.amt||0),0);
  const pay=typeof d.payLink==="string"&&/^https:\/\/wise\.com\//.test(d.payLink)?d.payLink:"";
- const list=rows.slice().reverse().map(r=>{const a=+r.amt||0;return `<tr><td class="sub" style="white-space:nowrap">${dfmt(r.d)}</td><td>${esc(r.desc||t(r.t))}<div class="sub">${esc(t(r.t))}${r.ref?" · "+esc(r.ref):""}</div></td><td class="r num">${a<0?"−":"+"}${eur(Math.abs(a))}</td></tr>`}).join("");
- const open=S.filter==="all"&&d.open?`<tr><td class="sub" style="white-space:nowrap">${dfmt(d.open.d)}</td><td>${t("opening")}</td><td class="r num">${eur(d.open.amt)}</td></tr>`:"";
- return `<div class="card">
-  <div class="head"><div><h2 class="title">${esc(d.prop||d.name||"")}</h2><p class="sub">${esc(d.name||"")}</p></div><span class="status"><span class="dot" style="background:${st==="green"?"var(--ok)":"var(--warn)"}"></span>${t(st)}</span></div>
+ const list=rows.slice().reverse().map(r=>{const a=+r.amt||0,k=kind(r.t);return `<div class="mv"><span class="ic ${k}">${ICON[k]}</span><div class="d"><div>${esc(r.desc||t(r.t))}</div><div class="sub">${dfmt(r.d)} · ${esc(t(r.t))}${r.ref?" · "+esc(r.ref):""}</div></div><div class="a num ${a>0?"pos":""}">${a<0?"−":"+"}${eur(Math.abs(a))}</div></div>`}).join("");
+ const open=S.filter==="all"&&d.open?`<div class="mv"><span class="ic cost"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></span><div class="d"><div>${t("opening")}</div><div class="sub">${dfmt(d.open.d)}</div></div><div class="a num">${eur(d.open.amt)}</div></div>`:"";
+ return `<div class="hero">
+  <div class="head" style="margin-bottom:28px"><div><h2 class="title">${esc(d.prop||d.name||"")}</h2><p class="sub">${esc(d.name||"")}</p></div><span class="pill"><span class="dot" style="background:${st==="green"?"#9fe870":"#ffc86b"}"></span>${t(st)}</span></div>
   <p class="label">${t("balance")}</p>
   <p class="balance num">${eur(b)}</p>
+  <div class="bar"><i style="width:${pct}%"></i></div>
   <p class="sub" style="margin-top:8px">${t("min")} ${eur(min)}</p>
-  ${ask>0?`<div class="req"><div><p class="label">${t("ask")}</p><p style="margin:0;font-size:20px"><b class="num">${eur(ask)}</b></p><p class="sub">${t("askwhy")}</p></div>${pay?`<div><a class="btn" href="${esc(pay)}" target="_blank" rel="noopener">${t("pay")} ${eur(ask)}</a></div>`:""}</div>${pay?`<p class="sub" style="margin-top:16px">${t("payhint")}</p>`:""}`:""}
+  ${ask>0?`<div class="topup"><div><p class="label" style="margin-bottom:4px">${t("ask")}</p><p class="amt num">${eur(ask)}</p><p class="sub">${t("askwhy")}</p></div>${pay?`<div style="text-align:center"><a class="paybtn" href="${esc(pay)}" target="_blank" rel="noopener">${t("pay")} →</a><p class="sub" style="margin-top:8px;font-size:12px">${t("payhint")}</p></div>`:""}</div>`:""}
  </div>
- <div class="card figs">
-  <div><p class="label">${t("tin")}</p><div class="v num">${eur(tin)}</div></div>
-  <div><p class="label">${t("tout")}</p><div class="v num">${eur(tout)}</div></div>
-  <div><p class="label">${t("tfee")}</p><div class="v num">${eur(tfee)}</div></div>
+ <div class="stats">
+  <div class="stat"><span class="ic in">${ICON.in}</span><div class="v num">${eur(sum("in"))}</div><p class="sub">${t("tin")}</p></div>
+  <div class="stat"><span class="ic cost">${ICON.cost}</span><div class="v num">${eur(sum("cost"))}</div><p class="sub">${t("tout")}</p></div>
+  <div class="stat"><span class="ic fee">${ICON.fee}</span><div class="v num">${eur(sum("fee"))}</div><p class="sub">${t("tfee")}</p></div>
  </div>
- <div class="card"><h3 style="font-size:17px;margin-bottom:24px">${t("moves")}</h3>
-  <div class="tabs">${[["all","all"],["cost","costs"],["fee","fees"],["in","ins"]].map(([k,l])=>`<button data-f="${k}" aria-pressed="${S.filter===k}">${t(l)}</button>`).join("")}</div>
-  <div class="tw"><table><tbody>${list}${open}</tbody></table></div>
+ <div class="card"><h3 style="font-size:18px;margin-bottom:16px">${t("moves")}</h3>
+  <div class="chips">${[["all","all"],["cost","costs"],["fee","fees"],["in","ins"]].map(([k,l])=>`<button data-f="${k}" aria-pressed="${S.filter===k}">${t(l)}</button>`).join("")}</div>
+  ${list}${open}
   ${d.updated?`<p class="sub" style="margin-top:16px">${t("upd")} ${esc(new Date(d.updated).toLocaleString(loc(),{dateStyle:"medium",timeStyle:"short"}))}</p>`:""}
  </div>`;
 }

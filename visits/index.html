@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#1f4e5f">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.png">
+<title>Proluna visits</title>
+<style>
+:root{--bg:#f5f5f7;--card:#fff;--ink:#1d1d1f;--mute:#5f5f66;--line:#dedee4;--accent:#1f4e5f;--ok:#256b4d;--okbg:#e2f1ea;--bad:#a5382f;--badbg:#fae7e4;--wa:#157a43;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer;min-height:48px;border-radius:12px;border:1px solid var(--line);background:var(--card);padding:10px 16px}
+input,textarea,select{width:100%;min-height:48px;border:1px solid var(--line);border-radius:12px;background:var(--card);padding:12px}
+textarea{min-height:110px;resize:vertical}
+:focus-visible{outline:3px solid #7fb2c4;outline-offset:2px}
+header{background:var(--accent);color:#fff;padding:14px 16px}
+header div{max-width:640px;margin:auto;display:flex;align-items:center;gap:12px}
+header b{font-size:20px;margin-right:auto}
+header button{background:none;color:#fff;border-color:#ffffff66;padding:6px 14px}
+main{max-width:640px;margin:auto;padding:16px 16px 48px;display:grid;gap:16px}
+h1{font-size:26px;line-height:1.15;margin:4px 0 0}h2{font-size:19px;margin:0}
+p{margin:0}.m{color:var(--mute);font-size:15px}
+section{background:var(--card);border-radius:16px;padding:16px;display:grid;gap:12px}
+label{display:grid;gap:6px;font-size:15px;color:var(--mute)}label>*{color:var(--ink);font-size:17px}
+.house{display:flex;width:100%;text-align:left;align-items:center;gap:12px;padding:14px 16px}
+.house span:first-child{flex:1}.house b{display:block}
+.due{font-size:14px;font-weight:600;border-radius:20px;padding:4px 10px;background:#ececf1;white-space:nowrap}
+.due.late{background:var(--badbg);color:var(--bad)}.due.good{background:var(--okbg);color:var(--ok)}
+.big{width:100%;min-height:58px;font-weight:650;border:0;background:var(--accent);color:#fff}
+.big.wa{background:var(--wa)}.big:disabled{opacity:.5}
+.soft{background:var(--okbg);color:var(--ok);border:0;font-weight:600}
+.row{display:flex;gap:8px;align-items:center}.row>.g{flex:1}
+.it{display:grid;gap:8px;border-top:1px solid var(--line);padding-top:12px}
+.it button{padding:8px 12px;font-size:15px}
+.it button[aria-pressed=true].y{background:var(--ok);color:#fff;border-color:var(--ok)}
+.it button[aria-pressed=true].n{background:var(--bad);color:#fff;border-color:var(--bad)}
+.mic[aria-pressed=true]{background:var(--bad);color:#fff;border-color:var(--bad)}
+.ph{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.ph:empty{display:none}
+.ph div{position:relative}.ph img{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px}
+.ph button{position:absolute;top:4px;right:4px;min-height:36px;width:36px;padding:0;border:0;background:#000a;color:#fff}
+.pick{display:inline-flex;align-items:center;justify-content:center;min-height:48px;border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-size:15px;color:var(--ink);cursor:pointer;position:relative}
+.pick input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.pick:focus-within{outline:3px solid #7fb2c4}
+.msg{white-space:pre-wrap;background:var(--okbg);border-radius:12px;padding:12px;font-size:16px;overflow-wrap:anywhere}
+.warn{background:var(--badbg);color:var(--bad);border-radius:12px;padding:12px;font-size:15px}
+#toast{position:fixed;left:16px;right:16px;bottom:16px;max-width:608px;margin:auto;background:#1d1d1f;color:#fff;border-radius:12px;padding:14px;z-index:9}#toast:empty{display:none}
+</style>
+</head>
+<body>
+<header><div><b>Proluna</b><button id="lang"></button></div></header>
+<main id="app"></main>
+<div id="toast" role="status"></div>
+<script src="jspdf.umd.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
